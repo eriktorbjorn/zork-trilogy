@@ -102,6 +102,7 @@ This version is one I'm working on, trying to fix as many of the known bugs as I
 * Entering the Bat Room without garlic now honors brief and superbrief mode. Before it would always print the full room description.
 * In the unlikely event that entering the thief's lair causes him to hide the last light source, update `LIT` on entry.
 * [4am] "`HELLO CYCLOPS`" and "`GIVE` _object_ `TO CYCLOPS`" now check if the cyclops is asleep.
+* [4am] There is a whole set of combat messages for the cyclops, but there is no way to see them so they have been commented out to save space. (*Very* early versions of Zork I would show your combat messages if you tried to fight the cyclops, but that was probably a bug.) As a consequence, defining a villain with 0 as its `V-MSGS` field now means that it will never fight you.
 
 ### Stylistic fixes
 
