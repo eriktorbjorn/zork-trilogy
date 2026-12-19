@@ -3750,9 +3750,9 @@ carcass has disappeared." CR>
    <LTABLE (PURE) "The " F-DEF "'s weapon is knocked to the floor, leaving him unarmed.">
    <LTABLE (PURE) "The " F-DEF " is disarmed by a subtle feint past his guard.">>>>
 
-"messages for cyclops (note that he has no weapon"
+"messages for cyclops (note that he has no weapon)"
 
-<GLOBAL CYCLOPS-MELEE
+;<GLOBAL CYCLOPS-MELEE
  <TABLE (PURE)
   <LTABLE (PURE)
    <LTABLE (PURE) "The Cyclops misses, but the backwash almost knocks you over.">
@@ -3893,12 +3893,12 @@ livelihood.">>>>
 <CONSTANT V-PROB 3>	;"prob of waking if unconscious"
 <CONSTANT V-MSGS 4>	;"messages for that villain"
 
-"This table must be after TROLL-MELEE, THIEF-MELEE, CYCLOPS-MELEE defined!"
+"This table must be after TROLL-MELEE, THIEF-MELEE defined!"
 
 <GLOBAL VILLAINS
 	<LTABLE <TABLE TROLL SWORD 1 0 TROLL-MELEE>
 		<TABLE THIEF KNIFE 1 0 THIEF-MELEE>
-		<TABLE CYCLOPS <> 0 0 CYCLOPS-MELEE>>>
+		<TABLE CYCLOPS <> 0 0 0>>>
 
 "DEMONS"
 
@@ -3913,6 +3913,7 @@ livelihood.">>>>
 	      <COND (<EQUAL? .CNT .LEN> <RETURN>)>
 	      <SET OO <GET ,VILLAINS .CNT>>
 	      <COND (<AND <IN? <SET O <GET .OO ,V-VILLAIN>> ,HERE>
+			  <GET .OO ,V-MSGS>
 			  <NOT <FSET? .O ,INVISIBLE>>>
 		     <COND (<AND <EQUAL? .O ,THIEF> ,THIEF-ENGROSSED>
 			    <SETG THIEF-ENGROSSED <>>)
